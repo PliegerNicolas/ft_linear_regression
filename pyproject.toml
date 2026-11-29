@@ -1,0 +1,24 @@
+# https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
+
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ft_linear_regression"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["flake8", "mypy"]
+
+[project.scripts]
+train = "linreg.train.main:main"
+predict = "linreg.predict.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["srcs/linreg"]
+
+[tool.mypy]
+strict = true
