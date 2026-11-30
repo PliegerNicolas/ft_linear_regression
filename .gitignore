@@ -10,3 +10,6 @@ __pycache__/
 
 # Data
 data/*
+
+# Linters / type checkers
+.mypy_cache/
