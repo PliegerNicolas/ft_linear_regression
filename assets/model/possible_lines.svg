@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 304" width="240" height="203" font-family="system-ui, sans-serif">
+<rect x="1.5" y="1.5" width="357" height="301" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<line x1="114.8" y1="20" x2="114.8" y2="224" stroke="#eaeef2"/>
+<line x1="58" y1="183.2" x2="342" y2="183.2" stroke="#eaeef2"/>
+<line x1="171.6" y1="20" x2="171.6" y2="224" stroke="#eaeef2"/>
+<line x1="58" y1="142.4" x2="342" y2="142.4" stroke="#eaeef2"/>
+<line x1="228.4" y1="20" x2="228.4" y2="224" stroke="#eaeef2"/>
+<line x1="58" y1="101.6" x2="342" y2="101.6" stroke="#eaeef2"/>
+<line x1="285.2" y1="20" x2="285.2" y2="224" stroke="#eaeef2"/>
+<line x1="58" y1="60.8" x2="342" y2="60.8" stroke="#eaeef2"/>
+<line x1="58" y1="224" x2="342" y2="224" stroke="#8c959f"/>
+<line x1="58" y1="224" x2="58" y2="20" stroke="#8c959f"/>
+<text x="200.0" y="250" text-anchor="middle" font-size="11" fill="#1f2328">Input (x)</text>
+<text transform="translate(40 134.0) rotate(-90)" text-anchor="middle" font-size="11" fill="#1f2328">Output (y)</text>
+<defs><clipPath id="plot"><rect x="58" y="20" width="284" height="204"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<line x1="58" y1="160.6" x2="342" y2="65.9" stroke="#cf222e" stroke-opacity="0.15" stroke-width="1.5"/>
+<line x1="58" y1="226.1" x2="342" y2="-1.8" stroke="#cf222e" stroke-opacity="0.16" stroke-width="1.5"/>
+<line x1="58" y1="173.1" x2="342" y2="74.4" stroke="#cf222e" stroke-opacity="0.18" stroke-width="1.5"/>
+<line x1="58" y1="203.5" x2="342" y2="-0.5" stroke="#cf222e" stroke-opacity="0.19" stroke-width="1.5"/>
+<line x1="58" y1="214.5" x2="342" y2="-5.9" stroke="#cf222e" stroke-opacity="0.20" stroke-width="1.5"/>
+<line x1="58" y1="199.4" x2="342" y2="9.9" stroke="#cf222e" stroke-opacity="0.26" stroke-width="1.5"/>
+<line x1="58" y1="233.4" x2="342" y2="17.6" stroke="#cf222e" stroke-opacity="0.27" stroke-width="1.5"/>
+<line x1="58" y1="171.6" x2="342" y2="62.5" stroke="#cf222e" stroke-opacity="0.27" stroke-width="1.5"/>
+<line x1="58" y1="220.8" x2="342" y2="28.6" stroke="#cf222e" stroke-opacity="0.29" stroke-width="1.5"/>
+<line x1="58" y1="178.4" x2="342" y2="37.5" stroke="#cf222e" stroke-opacity="0.30" stroke-width="1.5"/>
+<line x1="58" y1="182.8" x2="342" y2="32.1" stroke="#cf222e" stroke-opacity="0.34" stroke-width="1.5"/>
+<line x1="58" y1="223.8" x2="342" y2="25.2" stroke="#cf222e" stroke-opacity="0.41" stroke-width="1.5"/>
+<line x1="58" y1="211.5" x2="342" y2="20.8" stroke="#cf222e" stroke-opacity="0.48" stroke-width="1.5"/>
+<line x1="58" y1="210.2" x2="342" y2="21.5" stroke="#cf222e" stroke-opacity="0.50" stroke-width="1.5"/>
+<line x1="58" y1="207.3" x2="342" y2="25.9" stroke="#cf222e" stroke-opacity="0.56" stroke-width="1.5"/>
+<line x1="58" y1="191.1" x2="342" y2="35.6" stroke="#cf222e" stroke-opacity="0.57" stroke-width="1.5"/>
+</g>
+<circle cx="155.0" cy="132.6" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="90.7" cy="160.1" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="209.2" cy="120.7" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="201.9" cy="117.4" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="81.8" cy="186.4" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="95.4" cy="172.4" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="180.7" cy="128.3" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="129.3" cy="164.1" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="232.6" cy="87.9" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="173.6" cy="141.3" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="321.7" cy="33.8" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="146.2" cy="140.9" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="109.1" cy="158.7" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="280.8" cy="73.1" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="118.4" cy="180.8" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="167.4" cy="148.4" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="212.2" cy="111.2" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="124.8" cy="157.9" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="246.1" cy="110.0" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="221.9" cy="105.6" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="188.0" cy="135.8" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="250.9" cy="72.3" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<g transform="translate(-52 234)">
+<line x1="76" y1="40" x2="94" y2="40" stroke="#cf222e" stroke-opacity="0.5" stroke-width="1.5"/>
+<text x="100" y="44" font-size="11" fill="#1f2328">Candidate lines</text>
+</g>
+<g transform="translate(116 218)">
+<circle cx="85" cy="56" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<text x="100" y="60" font-size="11" fill="#1f2328">Observed data</text>
+</g>
+<text x="348" y="296" text-anchor="end" font-size="9" font-style="italic" fill="#8c959f">Illustrative data</text>
+</svg>
