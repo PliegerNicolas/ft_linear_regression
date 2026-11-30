@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 286" width="240" height="190" font-family="system-ui, sans-serif">
+<rect x="1.5" y="1.5" width="357" height="283" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="180.0" y="26" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Braking distance by speed</text>
+<line x1="58.0" y1="44" x2="58.0" y2="224" stroke="#eaeef2"/>
+<text x="58.0" y="238" text-anchor="middle" font-size="10" fill="#57606a">20</text>
+<line x1="114.8" y1="44" x2="114.8" y2="224" stroke="#eaeef2"/>
+<text x="114.8" y="238" text-anchor="middle" font-size="10" fill="#57606a">40</text>
+<line x1="171.6" y1="44" x2="171.6" y2="224" stroke="#eaeef2"/>
+<text x="171.6" y="238" text-anchor="middle" font-size="10" fill="#57606a">60</text>
+<line x1="228.4" y1="44" x2="228.4" y2="224" stroke="#eaeef2"/>
+<text x="228.4" y="238" text-anchor="middle" font-size="10" fill="#57606a">80</text>
+<line x1="285.2" y1="44" x2="285.2" y2="224" stroke="#eaeef2"/>
+<text x="285.2" y="238" text-anchor="middle" font-size="10" fill="#57606a">100</text>
+<line x1="342.0" y1="44" x2="342.0" y2="224" stroke="#eaeef2"/>
+<text x="342.0" y="238" text-anchor="middle" font-size="10" fill="#57606a">120</text>
+<line x1="58" y1="224.0" x2="342" y2="224.0" stroke="#eaeef2"/>
+<text x="52" y="227.0" text-anchor="end" font-size="10" fill="#57606a">0</text>
+<line x1="58" y1="188.0" x2="342" y2="188.0" stroke="#eaeef2"/>
+<text x="52" y="191.0" text-anchor="end" font-size="10" fill="#57606a">20</text>
+<line x1="58" y1="152.0" x2="342" y2="152.0" stroke="#eaeef2"/>
+<text x="52" y="155.0" text-anchor="end" font-size="10" fill="#57606a">40</text>
+<line x1="58" y1="116.0" x2="342" y2="116.0" stroke="#eaeef2"/>
+<text x="52" y="119.0" text-anchor="end" font-size="10" fill="#57606a">60</text>
+<line x1="58" y1="80.0" x2="342" y2="80.0" stroke="#eaeef2"/>
+<text x="52" y="83.0" text-anchor="end" font-size="10" fill="#57606a">80</text>
+<line x1="58" y1="44.0" x2="342" y2="44.0" stroke="#eaeef2"/>
+<text x="52" y="47.0" text-anchor="end" font-size="10" fill="#57606a">100</text>
+<line x1="58" y1="224" x2="342" y2="224" stroke="#8c959f"/>
+<line x1="58" y1="224" x2="58" y2="44" stroke="#8c959f"/>
+<text x="200.0" y="260" text-anchor="middle" font-size="11" fill="#1f2328">Speed (km/h)</text>
+<text transform="translate(14 134.0) rotate(-90)" text-anchor="middle" font-size="11" fill="#1f2328">Braking distance (m)</text>
+<circle cx="72.9" cy="217.8" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="87.4" cy="214.2" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="97.2" cy="211.6" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="111.0" cy="210.3" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="122.2" cy="205.2" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="135.0" cy="203.6" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="144.0" cy="197.3" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="151.4" cy="196.7" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="169.1" cy="186.0" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="181.7" cy="179.2" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="193.0" cy="177.9" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="201.8" cy="168.5" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="214.8" cy="169.0" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="222.2" cy="167.9" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="239.3" cy="151.5" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="248.8" cy="154.4" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="258.1" cy="146.3" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="267.9" cy="136.5" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="286.4" cy="119.8" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="299.3" cy="120.3" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="303.3" cy="120.0" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="321.1" cy="86.3" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="329.5" cy="93.9" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="339.0" cy="67.8" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<text x="348" y="278" text-anchor="end" font-size="9" font-style="italic" fill="#8c959f">Illustrative data</text>
+</svg>

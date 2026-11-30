@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 286" width="240" height="190" font-family="system-ui, sans-serif">
+<rect x="1.5" y="1.5" width="357" height="283" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="180.0" y="26" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Exam grade by birth month</text>
+<line x1="69.8" y1="44" x2="69.8" y2="224" stroke="#eaeef2"/>
+<text x="69.8" y="238" text-anchor="middle" font-size="10" fill="#57606a">J</text>
+<line x1="93.5" y1="44" x2="93.5" y2="224" stroke="#eaeef2"/>
+<text x="93.5" y="238" text-anchor="middle" font-size="10" fill="#57606a">F</text>
+<line x1="117.2" y1="44" x2="117.2" y2="224" stroke="#eaeef2"/>
+<text x="117.2" y="238" text-anchor="middle" font-size="10" fill="#57606a">M</text>
+<line x1="140.8" y1="44" x2="140.8" y2="224" stroke="#eaeef2"/>
+<text x="140.8" y="238" text-anchor="middle" font-size="10" fill="#57606a">A</text>
+<line x1="164.5" y1="44" x2="164.5" y2="224" stroke="#eaeef2"/>
+<text x="164.5" y="238" text-anchor="middle" font-size="10" fill="#57606a">M</text>
+<line x1="188.2" y1="44" x2="188.2" y2="224" stroke="#eaeef2"/>
+<text x="188.2" y="238" text-anchor="middle" font-size="10" fill="#57606a">J</text>
+<line x1="211.8" y1="44" x2="211.8" y2="224" stroke="#eaeef2"/>
+<text x="211.8" y="238" text-anchor="middle" font-size="10" fill="#57606a">J</text>
+<line x1="235.5" y1="44" x2="235.5" y2="224" stroke="#eaeef2"/>
+<text x="235.5" y="238" text-anchor="middle" font-size="10" fill="#57606a">A</text>
+<line x1="259.2" y1="44" x2="259.2" y2="224" stroke="#eaeef2"/>
+<text x="259.2" y="238" text-anchor="middle" font-size="10" fill="#57606a">S</text>
+<line x1="282.8" y1="44" x2="282.8" y2="224" stroke="#eaeef2"/>
+<text x="282.8" y="238" text-anchor="middle" font-size="10" fill="#57606a">O</text>
+<line x1="306.5" y1="44" x2="306.5" y2="224" stroke="#eaeef2"/>
+<text x="306.5" y="238" text-anchor="middle" font-size="10" fill="#57606a">N</text>
+<line x1="330.2" y1="44" x2="330.2" y2="224" stroke="#eaeef2"/>
+<text x="330.2" y="238" text-anchor="middle" font-size="10" fill="#57606a">D</text>
+<line x1="58" y1="224.0" x2="342" y2="224.0" stroke="#eaeef2"/>
+<text x="52" y="227.0" text-anchor="end" font-size="10" fill="#57606a">0</text>
+<line x1="58" y1="179.0" x2="342" y2="179.0" stroke="#eaeef2"/>
+<text x="52" y="182.0" text-anchor="end" font-size="10" fill="#57606a">5</text>
+<line x1="58" y1="134.0" x2="342" y2="134.0" stroke="#eaeef2"/>
+<text x="52" y="137.0" text-anchor="end" font-size="10" fill="#57606a">10</text>
+<line x1="58" y1="89.0" x2="342" y2="89.0" stroke="#eaeef2"/>
+<text x="52" y="92.0" text-anchor="end" font-size="10" fill="#57606a">15</text>
+<line x1="58" y1="44.0" x2="342" y2="44.0" stroke="#eaeef2"/>
+<text x="52" y="47.0" text-anchor="end" font-size="10" fill="#57606a">20</text>
+<line x1="58" y1="224" x2="342" y2="224" stroke="#8c959f"/>
+<line x1="58" y1="224" x2="58" y2="44" stroke="#8c959f"/>
+<text x="200.0" y="260" text-anchor="middle" font-size="11" fill="#1f2328">Student's birth month</text>
+<text transform="translate(14 134.0) rotate(-90)" text-anchor="middle" font-size="11" fill="#1f2328">Grade (/20)</text>
+<circle cx="69.8" cy="67.9" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="69.8" cy="142.6" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="93.5" cy="130.7" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="93.5" cy="122.1" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="117.2" cy="104.3" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="117.2" cy="111.2" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="140.8" cy="116.5" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="140.8" cy="107.7" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="164.5" cy="61.6" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="164.5" cy="124.0" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="188.2" cy="134.9" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="188.2" cy="93.3" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="211.8" cy="162.8" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="211.8" cy="153.6" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="235.5" cy="56.2" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="235.5" cy="122.0" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="259.2" cy="118.0" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="259.2" cy="195.4" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="282.8" cy="137.2" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="282.8" cy="113.5" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="306.5" cy="194.1" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="306.5" cy="108.3" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="330.2" cy="106.0" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<circle cx="330.2" cy="188.3" r="3.5" fill="#2f6fde" fill-opacity="0.75"/>
+<text x="348" y="278" text-anchor="end" font-size="9" font-style="italic" fill="#8c959f">Illustrative data</text>
+</svg>
