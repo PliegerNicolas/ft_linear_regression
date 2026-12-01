@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" width="360" height="380" font-family="system-ui, sans-serif">
 <rect x="1.5" y="1.5" width="357" height="377" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
-<text x="180.0" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">R²</text>
+<text x="180.0" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">R² (MSE)</text>
 <g transform="translate(0 22)">
 <line x1="114.8" y1="20" x2="114.8" y2="224" stroke="#eaeef2"/>
 <line x1="171.6" y1="20" x2="171.6" y2="224" stroke="#eaeef2"/>
