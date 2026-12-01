@@ -1,5 +1,17 @@
 from collections.abc import Sequence
+from statistics import StatisticsError
+
+from linreg.statistics.mean_squared_error import mean_squared_error as calc_mean_squared_error
+from linreg.statistics.pvariance import pvariance as calc_pvariance
 
 
 def r_squared(values: Sequence[float], predictions: Sequence[float]) -> float:
-    raise NotImplementedError("TODO: implement r_squared.")
+    mean_squared_error = calc_mean_squared_error(values, predictions)
+    pvariance = calc_pvariance(values)
+
+    if pvariance == 0.0:
+        raise StatisticsError("r_squared requires values that are not all equal")
+
+    unexplained_share = mean_squared_error / pvariance
+    r_squared = 1.0 - unexplained_share
+    return r_squared
