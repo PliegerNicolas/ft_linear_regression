@@ -133,19 +133,13 @@ Every tool of the package at a glance. Only those worth reading on their own are
     <td><a href="srcs/linreg/statistics/deviation.py"><code>deviation</code></a></td>
     <td>Gap from a value to the mean.</td>
     <td>unit</td>
-    <td><code>fmean</code></td>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/_ss.py"><code>_ss</code></a></td>
-    <td>Total spread around the mean.</td>
-    <td>unit²</td>
-    <td><code>deviation</code></td>
+    <td></td>
   </tr>
   <tr>
     <td><a href="srcs/linreg/statistics/pvariance.py"><code>pvariance</code></a></td>
     <td>Spread around the mean.</td>
     <td>unit²</td>
-    <td><code>_ss</code></td>
+    <td><code>deviation</code>, <code>fmean</code></td>
   </tr>
   <tr>
     <td><a href="srcs/linreg/statistics/pstdev.py"><code>pstdev</code></a></td>
