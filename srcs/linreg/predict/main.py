@@ -1,5 +1,9 @@
+from linreg.predict.args import parse_args
+
+
 def main() -> None:
-    print("predict")
+    args = parse_args()
+    print(args)
 
 
 if __name__ == "__main__":
