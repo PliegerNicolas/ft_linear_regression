@@ -31,15 +31,14 @@ It is a first-degree function. Given a numeric input `x`, it returns an output f
 
 Once chosen, the **slope** and **intercept** stay fixed, and only `x` varies:
 ```python
-from collections.abc import Callable
-from typing import TypeAlias
+@dataclass(frozen=True, slots=True)
+class LinearFunction:
+    slope: float
+    intercept: float
 
-LinearFunction: TypeAlias = Callable[[float], float]
-
-def linear_function_factory(slope: float, intercept: float) -> LinearFunction:
-    def linear_function(x: float) -> float:
-        return (slope * x) + intercept
-    return linear_function
+    def __call__(self, x: float) -> float:
+        y = (self.slope * x) + self.intercept
+        return y
 ```
 
 ### Target use-cases
