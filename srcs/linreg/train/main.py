@@ -1,5 +1,9 @@
+from linreg.train.args import parse_args
+
+
 def main() -> None:
-    print("train")
+    args = parse_args()
+    print(args)
 
 
 if __name__ == "__main__":

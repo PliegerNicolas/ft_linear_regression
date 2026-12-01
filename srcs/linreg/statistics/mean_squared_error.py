@@ -5,7 +5,10 @@ from linreg.statistics.fmean import fmean as calc_fmean
 from linreg.statistics.residual import residual as calc_residual
 
 
-def mean_squared_error(values: Sequence[float], predictions: Sequence[float]) -> float:
+def mean_squared_error(
+    values: Sequence[float],
+    predictions: Sequence[float],
+) -> float:
     pairs = zip(values, predictions, strict=True)
 
     squared_residuals = []
