@@ -8,10 +8,10 @@ build-backend = "hatchling.build"
 name = "ft_linear_regression"
 version = "1.0.0"
 requires-python = ">=3.10"
-dependencies = ["pydantic"]
+dependencies = ["pandas", "pydantic"]
 
 [project.optional-dependencies]
-dev = ["flake8", "mypy"]
+dev = ["flake8", "mypy", "pandas-stubs"]
 
 [project.scripts]
 train = "linreg.train.main:main"
