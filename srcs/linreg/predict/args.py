@@ -11,7 +11,7 @@ class Args(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     model_path: Annotated[str, Field(pattern=r"\.json$")]
-    mileage: Annotated[NonNegativeFloat, AllowInfNan(False)]
+    mileage: Annotated[NonNegativeFloat, AllowInfNan(False)] | None = None
 
 
 # # ---------------------------- PARSER ----------------------------------- # #
@@ -28,8 +28,8 @@ def parse_args() -> Args:
     )
     parser.add_argument(
         "-k", "--mileage",
-        required=True,
-        help="mileage in km",
+        required=False,
+        help="mileage in km (asked for when omitted)",
     )
 
     namespace = parser.parse_args()
