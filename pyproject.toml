@@ -8,7 +8,7 @@ build-backend = "hatchling.build"
 name = "ft_linear_regression"
 version = "1.0.0"
 requires-python = ">=3.10"
-dependencies = ["pandas", "pydantic"]
+dependencies = ["matplotlib", "pandas", "pydantic"]
 
 [project.optional-dependencies]
 dev = ["flake8", "mypy", "pandas-stubs"]
@@ -16,6 +16,7 @@ dev = ["flake8", "mypy", "pandas-stubs"]
 [project.scripts]
 train = "linreg.train.main:main"
 predict = "linreg.predict.main:main"
+graph = "linreg.graph.main:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["srcs/linreg"]
