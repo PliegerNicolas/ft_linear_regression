@@ -28,16 +28,21 @@ def prompt_mileage(args: Args) -> float:
     return mileage
 
 
-def main() -> None:
-    args = parse_args()
-
+def load_model(path: str) -> LinearRegressionModel:
     try:
-        model = LinearRegressionModel.load(args.model_path)
+        model = LinearRegressionModel.load(path)
     except FileNotFoundError:
         untrained_function = LinearFunction(slope=0.0, intercept=0.0)
         model = LinearRegressionModel(function=untrained_function)
     except Exception as error:
         sys.exit(f"predict: cannot load model: {error}")
+    return model
+
+
+def main() -> None:
+    args = parse_args()
+
+    model = load_model(args.model_path)
 
     try:
         mileage = args.mileage
