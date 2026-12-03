@@ -152,6 +152,12 @@ Every tool of the package at a glance. Only those worth reading on their own are
     <td><code>pvariance</code></td>
   </tr>
   <tr>
+    <td><a href="srcs/linreg/statistics/zscore.py"><code>zscore</code></a></td>
+    <td>Gap to the mean counted in <code>pstdev</code>, used for <a href="#normalization---a-common-scale">normalization</a>.</td>
+    <td>none</td>
+    <td><code>deviation</code></td>
+  </tr>
+  <tr>
     <th colspan="4"><i>Around the line</i></th>
   </tr>
   <tr>
