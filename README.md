@@ -107,6 +107,8 @@ Like any statistical model, it must be trained, meaning its parameters are adjus
    - ❌️ Slow when the model has many input variables.
    - ❌️ Only exists for the MSE.
 
+We will use **Gradient Descent**.
+
 ## Statistical Foundations
 
 Every dataset holds information that statistics can measure and interpret.
