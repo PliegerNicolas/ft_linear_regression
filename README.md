@@ -152,6 +152,12 @@ Every tool of the package at a glance. Only those worth reading on their own are
     <td><code>pvariance</code></td>
   </tr>
   <tr>
+    <td><a href="srcs/linreg/statistics/mean_absolute_deviation.py"><code>mean_absolute_deviation</code></a></td>
+    <td>Average distance to the mean, where outliers weigh less.</td>
+    <td>unit</td>
+    <td><code>deviation</code>, <code>fmean</code></td>
+  </tr>
+  <tr>
     <td><a href="srcs/linreg/statistics/zscore.py"><code>zscore</code></a></td>
     <td>Gap to the mean counted in <code>pstdev</code>, used for <a href="#normalization---a-common-scale">normalization</a>.</td>
     <td>none</td>
@@ -200,7 +206,7 @@ Every tool of the package at a glance. Only those worth reading on their own are
     <td><a href="srcs/linreg/statistics/r_squared_mae.py"><code>r_squared_mae</code></a></td>
     <td>Share of the distance the line explains, from 0 to 1, where outliers weigh less.</td>
     <td>none</td>
-    <td><code>mean_absolute_error</code>, <code>fmean</code></td>
+    <td><code>mean_absolute_error</code>, <code>mean_absolute_deviation</code></td>
   </tr>
 </table>
 
@@ -304,7 +310,7 @@ We aim for a robust cost of `0`.
 The share of the spread of the real values that the line explains.  
 It measures how much better our line does than the mean alone.  
 
-It compares the [cost](#mean-squared-error-mse---the-cost) of our line to the cost of a flat line at the mean of the real values, the simplest guess any useful line has to beat. It judges a line trained on this cost.
+It compares the [cost](#mean-squared-error-mse---the-cost) of our line to the cost of a flat line at the mean of the real values, which is their [`pvariance`](srcs/linreg/statistics/pvariance.py). That flat line is the simplest guess any useful line has to beat. It judges a line trained on this cost.
 
 Its value reads directly, without unit, as a share. `1` means a perfect fit, `0` no better than the mean, and below `0` worse than it.  
 We aim for an R² of `1`.
@@ -325,7 +331,7 @@ We aim for an R² of `1`.
 The share of the distance between the real values and their mean that the line explains.  
 It measures how much better our line does than the mean alone, resisting outliers.  
 
-It compares the [robust cost](#mean-absolute-error-mae---the-robust-cost) of our line to the robust cost of a flat line at the mean of the real values, the simplest guess any useful line has to beat. It judges a line trained on this robust cost.
+It compares the [robust cost](#mean-absolute-error-mae---the-robust-cost) of our line to the robust cost of a flat line at the mean of the real values, which is their [`mean_absolute_deviation`](srcs/linreg/statistics/mean_absolute_deviation.py) *(MAD)*. That flat line is the simplest guess any useful line has to beat. It judges a line trained on this robust cost.
 
 Its value reads directly, without unit, as a share. `1` means a perfect fit, `0` no better than the mean, and below `0` worse than it.  
 We aim for an R² of `1`.
@@ -333,7 +339,7 @@ We aim for an R² of `1`.
 <p align="center">
   <img
     src="assets/indicators/r_squared_mae.svg"
-    alt="A wide green band one MAE around the mean line, overlaid with a narrow red band one MAE around the line"
+    alt="A wide green band one MAD around the mean line, overlaid with a narrow red band one MAE around the line"
     width="360"
   ><br>
   <sub>The narrower the line's band compared to the mean's, the closer R² gets to 1</sub>
