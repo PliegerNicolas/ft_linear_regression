@@ -1,4 +1,5 @@
 import argparse
+import re
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -9,30 +10,36 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 class Args(BaseModel):
     model_config = ConfigDict(frozen=True)
 
-    dataset_path: Annotated[str, Field(pattern=r"\.csv$")]
-    model_path: Annotated[str, Field(pattern=r"\.json$")]
-    graph_path: Annotated[str, Field(pattern=r"\.png$")]
+    datasetPath: Annotated[str, Field(pattern=r"\.csv$")]
+    modelPath: Annotated[str, Field(pattern=r"\.json$")]
+    graphPath: Annotated[str, Field(pattern=r"\.png$")]
 
 
 # # ---------------------------- PARSER ----------------------------------- # #
 
-def parse_args() -> Args:
+def parseArgs() -> Args:
     parser = argparse.ArgumentParser(
         description="Visualise the dataset and it's model.",
     )
 
     parser.add_argument(
         "-d", "--dataset-path",
+        dest="datasetPath",
+        metavar="DATASET_PATH",
         required=True,
         help="path to the CSV dataset",
     )
     parser.add_argument(
         "-m", "--model-path",
+        dest="modelPath",
+        metavar="MODEL_PATH",
         required=True,
         help="path to the JSON model",
     )
     parser.add_argument(
         "-g", "--graph-path",
+        dest="graphPath",
+        metavar="GRAPH_PATH",
         required=True,
         help="where to save the generated graph",
     )
@@ -45,7 +52,7 @@ def parse_args() -> Args:
         lines = ["invalid arguments"]
         for detail in error.errors():
             field = str(detail["loc"][0])
-            option = "--" + field.replace("_", "-")
+            option = "--" + re.sub(r"(?<!^)(?=[A-Z])", "-", field).lower()
             lines.append(f"  {option}: {detail['msg']}")
         parser.error("\n".join(lines))
 

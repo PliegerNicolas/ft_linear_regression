@@ -14,36 +14,36 @@ class DataSet:
     def load(
         cls,
         path: str,
-        column_types: dict[str, type[Any]],
+        columnTypes: dict[str, type[Any]],
     ) -> DataSet:
-        column_names = list(column_types)
+        columnNames = list(columnTypes)
         table = pandas.read_csv(
             path,
             comment="#",
-            usecols=column_names,
+            usecols=columnNames,
             dtype=str,
             encoding="utf-8",
         )
 
         columns = {}
-        for name, value_type in column_types.items():
+        for name, valueType in columnTypes.items():
             adapter = TypeAdapter(
-                value_type,
+                valueType,
                 config=ConfigDict(allow_inf_nan=False),
             )
 
-            checked_values = []
-            raw_values = table[name].tolist()
-            for row, raw_value in enumerate(raw_values, start=1):
+            checkedValues = []
+            rawValues = table[name].tolist()
+            for row, rawValue in enumerate(rawValues, start=1):
                 try:
-                    value = adapter.validate_python(raw_value)
+                    value = adapter.validate_python(rawValue)
                 except ValidationError as error:
                     reason = error.errors()[0]["msg"]
                     message = f"{path}: column {name!r}, row {row}: {reason}"
                     raise ValueError(message) from None
-                checked_values.append(value)
+                checkedValues.append(value)
 
-            columns[name] = tuple(checked_values)
+            columns[name] = tuple(checkedValues)
 
         dataset = cls(columns=columns)
         return dataset

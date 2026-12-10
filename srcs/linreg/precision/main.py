@@ -1,44 +1,45 @@
 import sys
+from collections.abc import Sequence
 
-from linreg.precision.args import parse_args
+from linreg.precision.args import parseArgs
 from linreg.common.dataset import DataSet
 from linreg.common.model import LinearRegressionModel
 
-from linreg.statistics.fmean import fmean as calc_fmean
-from linreg.statistics.mean_absolute_deviation import (
-    mean_absolute_deviation as calc_mean_absolute_deviation,
+from linreg.statistics.fmean import fmean as calcFmean
+from linreg.statistics.meanAbsoluteDeviation import (
+    meanAbsoluteDeviation as calcMeanAbsoluteDeviation,
 )
-from linreg.statistics.mean_absolute_error import (
-    mean_absolute_error as calc_mean_absolute_error,
+from linreg.statistics.meanAbsoluteError import (
+    meanAbsoluteError as calcMeanAbsoluteError,
 )
-from linreg.statistics.mean_squared_error import (
-    mean_squared_error as calc_mean_squared_error,
+from linreg.statistics.meanSquaredError import (
+    meanSquaredError as calcMeanSquaredError,
 )
-from linreg.statistics.pstdev import pstdev as calc_pstdev
-from linreg.statistics.pvariance import pvariance as calc_pvariance
-from linreg.statistics.r_squared_mae import (
-    r_squared_mae as calc_r_squared_mae,
+from linreg.statistics.pstdev import pstdev as calcPstdev
+from linreg.statistics.pvariance import pvariance as calcPvariance
+from linreg.statistics.rSquaredMae import (
+    rSquaredMae as calcRSquaredMae,
 )
-from linreg.statistics.r_squared_mse import (
-    r_squared_mse as calc_r_squared_mse,
+from linreg.statistics.rSquaredMse import (
+    rSquaredMse as calcRSquaredMse,
 )
-from linreg.statistics.root_mean_squared_error import (
-    root_mean_squared_error as calc_root_mean_squared_error,
+from linreg.statistics.rootMeanSquaredError import (
+    rootMeanSquaredError as calcRootMeanSquaredError,
 )
 
 
 # # --------------------------------- LOAD -------------------------------- # #
 
-def load_dataset(path: str) -> DataSet:
+def loadDataset(path: str) -> DataSet:
     try:
-        dataset_config = {"km": float, "price": float}
-        dataset = DataSet.load(path, dataset_config)
+        datasetConfig = {"km": float, "price": float}
+        dataset = DataSet.load(path, datasetConfig)
     except Exception as error:
         sys.exit(f"precision: cannot load dataset: {error}")
     return dataset
 
 
-def load_model(path: str) -> LinearRegressionModel:
+def loadModel(path: str) -> LinearRegressionModel:
     try:
         model = LinearRegressionModel.load(path)
     except Exception as error:
@@ -48,28 +49,28 @@ def load_model(path: str) -> LinearRegressionModel:
 
 # # ------------------------------ STATISTICS ----------------------------- # #
 
-def measure_absolute_errors(
-    observations: list[float],
-    predictions: list[float],
+def measureAbsoluteErrors(
+    observations: Sequence[float],
+    predictions: Sequence[float],
 ) -> tuple[float, float, float]:
-    mae = calc_mean_absolute_error(observations, predictions)
-    baseline_mae = calc_mean_absolute_deviation(observations)
-    r2_mae = calc_r_squared_mae(observations, predictions)
+    mae = calcMeanAbsoluteError(observations, predictions)
+    baselineMae = calcMeanAbsoluteDeviation(observations)
+    r2Mae = calcRSquaredMae(observations, predictions)
 
-    return mae, baseline_mae, r2_mae
+    return mae, baselineMae, r2Mae
 
 
-def measure_squared_errors(
-    observations: list[float],
-    predictions: list[float],
+def measureSquaredErrors(
+    observations: Sequence[float],
+    predictions: Sequence[float],
 ) -> tuple[float, float, float, float, float]:
-    mse = calc_mean_squared_error(observations, predictions)
-    rmse = calc_root_mean_squared_error(observations, predictions)
-    baseline_mse = calc_pvariance(observations)
-    baseline_rmse = calc_pstdev(observations)
-    r2_mse = calc_r_squared_mse(observations, predictions)
+    mse = calcMeanSquaredError(observations, predictions)
+    rmse = calcRootMeanSquaredError(observations, predictions)
+    baselineMse = calcPvariance(observations)
+    baselineRmse = calcPstdev(observations)
+    r2Mse = calcRSquaredMse(observations, predictions)
 
-    return mse, rmse, baseline_mse, baseline_rmse, r2_mse
+    return mse, rmse, baselineMse, baselineRmse, r2Mse
 
 
 # # ------------------------------- DISPLAY ------------------------------- # #
@@ -79,16 +80,17 @@ VALUE_WIDTH = 14
 UNIT_WIDTH = 3
 NOTE_WIDTH = 13
 
-def print_metric(
+
+def printMetric(
     label: str,
     value: str,
     unit: str,
     note: str,
     description: str,
 ) -> None:
-    label_column = f"{label}:"
+    labelColumn = f"{label}:"
     print(
-        f"  {label_column:<{LABEL_WIDTH}}"
+        f"  {labelColumn:<{LABEL_WIDTH}}"
         f"{value:>{VALUE_WIDTH}} "
         f"{unit:<{UNIT_WIDTH}}"
         f"{note:<{NOTE_WIDTH}}"
@@ -96,50 +98,50 @@ def print_metric(
     )
 
 
-def print_title() -> None:
+def printTitle() -> None:
     print("Model precision")
     print()
 
 
-def print_dataset_and_model(
+def printDatasetAndModel(
     dataset: DataSet,
     model: LinearRegressionModel,
 ) -> None:
     prices = dataset.columns["price"]
-    sample_count = len(prices)
-    mean_price = calc_fmean(prices)
+    sampleCount = len(prices)
+    meanPrice = calcFmean(prices)
     slope = model.function.slope
     intercept = model.function.intercept
 
     print("DataSet & Model:")
-    print(f"  dataset: {sample_count} cars, average price {mean_price:.2f} €")
+    print(f"  dataset: {sampleCount} cars, average price {meanPrice:.2f} €")
     print(f"  model: price = {slope:.4f} * km + {intercept:.2f}")
     print()
 
 
-def print_absolute_errors(
+def printAbsoluteErrors(
     mae: float,
-    baseline_mae: float,
-    r2_mae: float,
+    baselineMae: float,
+    r2Mae: float,
 ) -> None:
     print("Absolute errors:")
-    print_metric(
+    printMetric(
         "MAE",
         f"{mae:.2f}",
         "€",
         "(target 0)",
         "average size of the errors",
     )
-    print_metric(
+    printMetric(
         "baseline MAE",
-        f"{baseline_mae:.2f}",
+        f"{baselineMae:.2f}",
         "€",
         "(reference)",
         "MAE when always guessing the average price",
     )
-    print_metric(
+    printMetric(
         "R² (MAE)",
-        f"{r2_mae:.4f}",
+        f"{r2Mae:.4f}",
         "",
         "(target 1)",
         "share of the baseline MAE the model removes",
@@ -147,45 +149,45 @@ def print_absolute_errors(
     print()
 
 
-def print_squared_errors(
+def printSquaredErrors(
     mse: float,
     rmse: float,
-    baseline_mse: float,
-    baseline_rmse: float,
-    r2_mse: float,
+    baselineMse: float,
+    baselineRmse: float,
+    r2Mse: float,
 ) -> None:
-    print("Squared errors")
-    print_metric(
+    print("Squared errors:")
+    printMetric(
         "MSE",
         f"{mse:.2f}",
         "€²",
         "(target 0)",
         "average squared error, punishes big errors harder",
     )
-    print_metric(
+    printMetric(
         "RMSE",
         f"{rmse:.2f}",
         "€",
         "(target 0)",
         "square root of MSE, back in euros",
     )
-    print_metric(
+    printMetric(
         "baseline MSE",
-        f"{baseline_mse:.2f}",
+        f"{baselineMse:.2f}",
         "€²",
         "(reference)",
         "MSE when always guessing the average price",
     )
-    print_metric(
+    printMetric(
         "baseline RMSE",
-        f"{baseline_rmse:.2f}",
+        f"{baselineRmse:.2f}",
         "€",
         "(reference)",
         "RMSE when always guessing the average price",
     )
-    print_metric(
+    printMetric(
         "R² (MSE)",
-        f"{r2_mse:.4f}",
+        f"{r2Mse:.4f}",
         "",
         "(target 1)",
         "share of the price variance the model explains",
@@ -196,29 +198,29 @@ def print_squared_errors(
 # # --------------------------------- MAIN -------------------------------- # #
 
 def main() -> None:
-    args = parse_args()
+    args = parseArgs()
 
-    dataset = load_dataset(args.dataset_path)
-    model = load_model(args.model_path)
+    dataset = loadDataset(args.datasetPath)
+    model = loadModel(args.modelPath)
 
     mileages = dataset.columns["km"]
     prices = dataset.columns["price"]
-    price_predictions = [model.function(mileage) for mileage in mileages]
+    pricePredictions = [model.function(mileage) for mileage in mileages]
 
     try:
-        mae, baseline_mae, r2_mae = (
-            measure_absolute_errors(prices, price_predictions)
+        mae, baselineMae, r2Mae = (
+            measureAbsoluteErrors(prices, pricePredictions)
         )
-        mse, rmse, baseline_mse, baseline_rmse, r2_mse = (
-            measure_squared_errors(prices, price_predictions)
+        mse, rmse, baselineMse, baselineRmse, r2Mse = (
+            measureSquaredErrors(prices, pricePredictions)
         )
     except Exception as error:
         sys.exit(f"precision: {error}")
 
-    print_title()
-    print_dataset_and_model(dataset, model)
-    print_absolute_errors(mae, baseline_mae, r2_mae)
-    print_squared_errors(mse, rmse, baseline_mse, baseline_rmse, r2_mse)
+    printTitle()
+    printDatasetAndModel(dataset, model)
+    printAbsoluteErrors(mae, baselineMae, r2Mae)
+    printSquaredErrors(mse, rmse, baselineMse, baselineRmse, r2Mse)
 
 
 if __name__ == "__main__":

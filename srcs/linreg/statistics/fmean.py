@@ -13,15 +13,15 @@ def fmean(
     else:
         pairs = zip(data, weights, strict=True)
 
-    weighted_sum = 0.0
-    weight_sum = 0.0
+    weightedSum = 0.0
+    weightSum = 0.0
     for value, weight in pairs:
-        weighted_sum += weight * value
-        weight_sum += weight
+        weightedSum += weight * value
+        weightSum += weight
 
-    if weight_sum == 0.0:
+    if weightSum == 0.0:
         message = "fmean requires data with a non-zero total weight"
         raise StatisticsError(message)
 
-    mean = weighted_sum / weight_sum
+    mean = weightedSum / weightSum
     return mean

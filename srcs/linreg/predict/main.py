@@ -2,12 +2,12 @@ import sys
 
 from pydantic import ValidationError
 
-from linreg.common.linear_function import LinearFunction
+from linreg.common.linearFunction import LinearFunction
 from linreg.common.model import LinearRegressionModel
-from linreg.predict.args import Args, parse_args
+from linreg.predict.args import Args, parseArgs
 
 
-def prompt_mileage(args: Args) -> float:
+def promptMileage(args: Args) -> float:
     try:
         text = input("Mileage (km): ")
     except EOFError as error:
@@ -28,26 +28,26 @@ def prompt_mileage(args: Args) -> float:
     return mileage
 
 
-def load_model(path: str) -> LinearRegressionModel:
+def loadModel(path: str) -> LinearRegressionModel:
     try:
         model = LinearRegressionModel.load(path)
     except FileNotFoundError:
-        untrained_function = LinearFunction(slope=0.0, intercept=0.0)
-        model = LinearRegressionModel(function=untrained_function)
+        untrainedFunction = LinearFunction(slope=0.0, intercept=0.0)
+        model = LinearRegressionModel(function=untrainedFunction)
     except Exception as error:
         sys.exit(f"predict: cannot load model: {error}")
     return model
 
 
 def main() -> None:
-    args = parse_args()
+    args = parseArgs()
 
-    model = load_model(args.model_path)
+    model = loadModel(args.modelPath)
 
     try:
         mileage = args.mileage
         if mileage is None:
-            mileage = prompt_mileage(args)
+            mileage = promptMileage(args)
     except ValueError as error:
         sys.exit(f"predict: {error}")
 

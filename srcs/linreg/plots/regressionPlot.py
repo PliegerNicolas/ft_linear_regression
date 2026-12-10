@@ -1,10 +1,12 @@
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 
 from linreg.common.dataset import DataSet
 from linreg.common.model import LinearRegressionModel
 
 
-def regression_plot(
+def regressionPlot(
     path: str,
     dataset: DataSet,
     model: LinearRegressionModel,
@@ -42,6 +44,7 @@ def regression_plot(
     axis.grid()
 
     try:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
         figure.savefig(path)
     finally:
         plt.close(figure)

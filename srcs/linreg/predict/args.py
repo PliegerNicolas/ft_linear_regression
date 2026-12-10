@@ -1,4 +1,5 @@
 import argparse
+import re
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -10,21 +11,23 @@ from pydantic import AllowInfNan, NonNegativeFloat
 class Args(BaseModel):
     model_config = ConfigDict(frozen=True)
 
-    model_path: Annotated[str, Field(pattern=r"\.json$")]
+    modelPath: Annotated[str, Field(pattern=r"\.json$")]
     mileage: Annotated[NonNegativeFloat, AllowInfNan(False)] | None = None
 
 
 # # ---------------------------- PARSER ----------------------------------- # #
 
-def parse_args() -> Args:
+def parseArgs() -> Args:
     parser = argparse.ArgumentParser(
         description="Predict a car's price from its mileage.",
     )
 
     parser.add_argument(
         "-m", "--model-path",
-        required=True,
-        help="path to the trained model",
+        dest="modelPath",
+        metavar="MODEL_PATH",
+        default="data/generated/model.json",
+        help="path to the trained model (default: %(default)s)",
     )
     parser.add_argument(
         "-k", "--mileage",
@@ -40,7 +43,7 @@ def parse_args() -> Args:
         lines = ["invalid arguments"]
         for detail in error.errors():
             field = str(detail["loc"][0])
-            option = "--" + field.replace("_", "-")
+            option = "--" + re.sub(r"(?<!^)(?=[A-Z])", "-", field).lower()
             lines.append(f"  {option}: {detail['msg']}")
         parser.error("\n".join(lines))
 

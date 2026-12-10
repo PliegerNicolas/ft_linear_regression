@@ -5,10 +5,6 @@
 # Program name
 NAME					:= ft_linear_regression
 
-# Entry points (cf. pyproject.toml => [project.scripts])
-TRAIN					:= train
-PREDICT					:= predict
-
 #* *************************************************************************** *#
 #* *                               ENVIRONMENT                               * *#
 #* *************************************************************************** *#

@@ -13,7 +13,7 @@ The training data is found in [this file](./data/sources/km_price.csv).
 make
 source .venv/bin/activate
 
-train     -d data/sources/km_price.csv -m data/generated/model.json
+train     -d data/sources/km_price.csv -m data/generated/model.json -g data/generated/cost.png
 predict   -m data/generated/model.json -k 120000
 plot      -d data/sources/km_price.csv -m data/generated/model.json -g data/generated/plot.png
 precision -d data/sources/km_price.csv -m data/generated/model.json
@@ -48,7 +48,7 @@ The model is the [linear function](https://en.wikipedia.org/wiki/Linear_function
 - `A` is the **slope** *(the price change per km)*.
 - `B` is the **intercept** *(the price at `0` km)*.
 
-Its Python implementation is in [linear_function.py](./srcs/linreg/common/linear_function.py).
+Its Python implementation is in [linearFunction.py](./srcs/linreg/common/linearFunction.py).
 
 Training fits the model to the dataset by adjusting only the **slope** and the **intercept**.
 
@@ -114,7 +114,7 @@ An [**error**](srcs/linreg/statistics/error.py) is the difference between the li
 
 Averaging all the errors of a line seems a natural way to score its accuracy.
 
-This plain average, the [mean error](srcs/linreg/statistics/mean_error.py), fails because errors above and below the line cancel out. Any line through the average point *(average mileage, average price)* scores a perfect `0`, even a flat one ignoring the mileage entirely.
+This plain average, the *mean error*, fails because errors above and below the line cancel out. Any line through the average point *(average mileage, average price)* scores a perfect `0`, even a flat one ignoring the mileage entirely.
 
 <p align="center">
   <img
@@ -125,7 +125,7 @@ This plain average, the [mean error](srcs/linreg/statistics/mean_error.py), fail
   <sub>A flat line at the average scores a perfect 0</sub>
 </p>
 
-The **Mean Absolute Error** *([MAE](srcs/linreg/statistics/mean_absolute_error.py))* averages the absolute errors.  
+The **Mean Absolute Error** *([MAE](srcs/linreg/statistics/meanAbsoluteError.py))* averages the absolute errors.  
 Taking the absolute value removes the sign, and makes every error count in proportion to its size.
 
 <p align="center">
@@ -137,7 +137,7 @@ Taking the absolute value removes the sign, and makes every error count in propo
   <sub>Each error counts by its length</sub>
 </p>
 
-The **Mean Squared Error** *([MSE](srcs/linreg/statistics/mean_squared_error.py))* averages the squared errors.  
+The **Mean Squared Error** *([MSE](srcs/linreg/statistics/meanSquaredError.py))* averages the squared errors.  
 Squaring removes the sign, and makes large errors weigh much more than small ones.
 
 <p align="center">
@@ -213,6 +213,8 @@ Both corrections must be computed from the same `A` and `B`, before either is up
 
 Together, these two corrections point along the **gradient**. Each step moves the line against it, down the cost, which gives the method its name.  
 The **learning rate** sets the size of each step. Too large, the line overshoots and the training diverges. Too small, it needs many more steps.  
+Adjusting the learning rate dynamically, and rejecting any step that raises the cost, ensures the training never diverges. Our training does so: a step that lowers the cost is kept and grows the rate by 5%, any other step is dropped and halves it.
+
 After the chosen number of steps, or once a step changes almost nothing *(a **convergence criterion**)*, `A` and `B` are saved.
 
 ### Normalizing the Mileage
@@ -234,10 +236,10 @@ Once trained, the slope and the intercept are converted back to the original uni
 ## Evaluation
 
 Training finds the line with the lowest cost, which isn't necessarily a good one. A few indicators tell whether it can be trusted:
-- [**RMSE**](srcs/linreg/statistics/root_mean_squared_error.py), the typical error in the output's unit, to judge whether it is acceptable for its use.
+- [**RMSE**](srcs/linreg/statistics/rootMeanSquaredError.py), the typical error in the output's unit, to judge whether it is acceptable for its use.
 - **Baseline RMSE**, the RMSE of a flat line always estimating the average real output, as the score any useful line must beat. It equals the outputs' [standard deviation](srcs/linreg/statistics/pstdev.py).
-- **R²**, `1 - line's error / baseline's error`, the share of the baseline's error the line removes. It has no unit, so it compares lines across datasets. It is measured with the [MSE](srcs/linreg/statistics/r_squared_mse.py), the usual form, or with the [MAE](srcs/linreg/statistics/r_squared_mae.py), less sensitive to outliers.
-- **RMSE against [MAE](srcs/linreg/statistics/mean_absolute_error.py)**. The RMSE is always at least the MAE, and the gap between them widens when a few outliers pull the line.
+- **R²**, `1 - line's error / baseline's error`, the share of the baseline's error the line removes. It has no unit, so it compares lines across datasets. It is measured with the [MSE](srcs/linreg/statistics/rSquaredMse.py), the usual form, or with the [MAE](srcs/linreg/statistics/rSquaredMae.py), a non-standard variant of our own, less sensitive to outliers.
+- **RMSE against [MAE](srcs/linreg/statistics/meanAbsoluteError.py)**. The RMSE is always at least the MAE, and the gap between them widens when a few outliers pull the line.
 
 ## Statistics Package
 
@@ -250,12 +252,11 @@ Units are given relative to the data's own unit *(km or €)*.
 | [`deviation`](srcs/linreg/statistics/deviation.py) | Gap from a value to the average. | data |
 | [`pvariance`](srcs/linreg/statistics/pvariance.py) | Spread around the average, the baseline MSE. | data² |
 | [`pstdev`](srcs/linreg/statistics/pstdev.py) | Typical gap to the average, the baseline RMSE. | data |
-| [`mean_absolute_deviation`](srcs/linreg/statistics/mean_absolute_deviation.py) | Average distance to the average, the baseline MAE. | data |
+| [`meanAbsoluteDeviation`](srcs/linreg/statistics/meanAbsoluteDeviation.py) | Average distance to the average, the baseline MAE. | data |
 | [`zscore`](srcs/linreg/statistics/zscore.py) | Gap to the average, counted in `pstdev`. | none |
 | [`error`](srcs/linreg/statistics/error.py) | The estimate minus the real value. | data |
-| [`mean_error`](srcs/linreg/statistics/mean_error.py) | Average error, showing whether the line guesses too high or too low. | data |
-| [`mean_squared_error`](srcs/linreg/statistics/mean_squared_error.py) | The MSE, the cost lowered by training. | data² |
-| [`root_mean_squared_error`](srcs/linreg/statistics/root_mean_squared_error.py) | The RMSE, the typical error. | data |
-| [`mean_absolute_error`](srcs/linreg/statistics/mean_absolute_error.py) | The MAE, the robust error. | data |
-| [`r_squared_mse`](srcs/linreg/statistics/r_squared_mse.py) | Share of the baseline's MSE the line removes. | none |
-| [`r_squared_mae`](srcs/linreg/statistics/r_squared_mae.py) | Share of the baseline's MAE the line removes. | none |
+| [`meanSquaredError`](srcs/linreg/statistics/meanSquaredError.py) | The MSE, the cost lowered by training. | data² |
+| [`rootMeanSquaredError`](srcs/linreg/statistics/rootMeanSquaredError.py) | The RMSE, the typical error. | data |
+| [`meanAbsoluteError`](srcs/linreg/statistics/meanAbsoluteError.py) | The MAE, the robust error. | data |
+| [`rSquaredMse`](srcs/linreg/statistics/rSquaredMse.py) | Share of the baseline's MSE the line removes. | none |
+| [`rSquaredMae`](srcs/linreg/statistics/rSquaredMae.py) | Share of the baseline's MAE the line removes. | none |
