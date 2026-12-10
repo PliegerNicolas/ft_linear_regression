@@ -12,7 +12,7 @@ class Args(BaseModel):
 
     datasetPath: Annotated[str, Field(pattern=r"\.csv$")]
     modelPath: Annotated[str, Field(pattern=r"\.json$")]
-    graphPath: Annotated[str, Field(pattern=r"\.png$")]
+    plotPath: Annotated[str, Field(pattern=r"\.png$")]
 
 
 # # ---------------------------- PARSER ----------------------------------- # #
@@ -37,11 +37,11 @@ def parseArgs() -> Args:
         help="path to the JSON model",
     )
     parser.add_argument(
-        "-g", "--graph-path",
-        dest="graphPath",
-        metavar="GRAPH_PATH",
+        "-p", "--plot-path",
+        dest="plotPath",
+        metavar="PLOT_PATH",
         required=True,
-        help="where to save the generated graph",
+        help="where to save the generated plot",
     )
 
     namespace = parser.parse_args()

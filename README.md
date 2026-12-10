@@ -13,9 +13,9 @@ The training data is found in [this file](./data/sources/km_price.csv).
 make
 source .venv/bin/activate
 
-train     -d data/sources/km_price.csv -m data/generated/model.json -g data/generated/cost.png
+train     -d data/sources/km_price.csv -m data/generated/model.json -p data/generated/cost.png
 predict   -m data/generated/model.json -k 120000
-plot      -d data/sources/km_price.csv -m data/generated/model.json -g data/generated/plot.png
+plot      -d data/sources/km_price.csv -m data/generated/model.json -p data/generated/plot.png
 precision -d data/sources/km_price.csv -m data/generated/model.json
 
 deactivate

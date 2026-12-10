@@ -31,11 +31,11 @@ def main() -> None:
     except Exception as error:
         sys.exit(f"train: cannot save model: {error}")
 
-    if args.graphPath is not None:
+    if args.plotPath is not None:
         try:
-            costPlot(args.graphPath, costs)
+            costPlot(args.plotPath, costs)
         except Exception as error:
-            sys.exit(f"train: cannot save graph: {error}")
+            sys.exit(f"train: cannot save plot: {error}")
 
 
 if __name__ == "__main__":

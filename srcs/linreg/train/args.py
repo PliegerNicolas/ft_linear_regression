@@ -13,7 +13,7 @@ class Args(BaseModel):
 
     datasetPath: Annotated[str, Field(pattern=r"\.csv$")]
     modelPath: Annotated[str, Field(pattern=r"\.json$")]
-    graphPath: Annotated[str, Field(pattern=r"\.png$")] | None
+    plotPath: Annotated[str, Field(pattern=r"\.png$")] | None
     learningRate: Annotated[PositiveFloat, AllowInfNan(False)]
     iterations: PositiveInt
 
@@ -40,11 +40,11 @@ def parseArgs() -> Args:
         help="where to save the trained model",
     )
     parser.add_argument(
-        "-g", "--graph-path",
-        dest="graphPath",
-        metavar="GRAPH_PATH",
+        "-p", "--plot-path",
+        dest="plotPath",
+        metavar="PLOT_PATH",
         default=None,
-        help="where to save the graph of the cost per iteration (optional)",
+        help="where to save the plot of the cost per iteration (optional)",
     )
     parser.add_argument(
         "-l", "--learning-rate",

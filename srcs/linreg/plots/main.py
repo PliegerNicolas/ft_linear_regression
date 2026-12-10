@@ -30,9 +30,9 @@ def main() -> None:
     model = loadModel(args.modelPath)
 
     try:
-        regressionPlot(args.graphPath, dataset, model)
+        regressionPlot(args.plotPath, dataset, model)
     except Exception as error:
-        sys.exit(f"plot: cannot save graph: {error}")
+        sys.exit(f"plot: cannot save plot: {error}")
 
 
 if __name__ == "__main__":
