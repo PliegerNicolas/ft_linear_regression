@@ -128,7 +128,7 @@ def print_absolute_errors(
         f"{mae:.2f}",
         "€",
         "(target 0)",
-        "average gap between predicted and real price",
+        "average size of the errors",
     )
     print_metric(
         "baseline MAE",
@@ -160,7 +160,7 @@ def print_squared_errors(
         f"{mse:.2f}",
         "€²",
         "(target 0)",
-        "average squared gap, punishes big misses harder",
+        "average squared error, punishes big errors harder",
     )
     print_metric(
         "RMSE",

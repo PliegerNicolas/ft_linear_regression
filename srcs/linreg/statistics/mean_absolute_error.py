@@ -1,7 +1,7 @@
 from collections.abc import Sequence
 
+from linreg.statistics.error import error as calc_error
 from linreg.statistics.fmean import fmean as calc_fmean
-from linreg.statistics.residual import residual as calc_residual
 
 
 def mean_absolute_error(
@@ -10,11 +10,11 @@ def mean_absolute_error(
 ) -> float:
     pairs = zip(values, predictions, strict=True)
 
-    absolute_residuals = []
+    absolute_errors = []
     for value, prediction in pairs:
-        residual = calc_residual(value, prediction)
-        absolute_residual = abs(residual)
-        absolute_residuals.append(absolute_residual)
+        error = calc_error(value, prediction)
+        absolute_error = abs(error)
+        absolute_errors.append(absolute_error)
 
-    mean_absolute_residuals = calc_fmean(absolute_residuals)
-    return mean_absolute_residuals
+    mean_absolute_error = calc_fmean(absolute_errors)
+    return mean_absolute_error

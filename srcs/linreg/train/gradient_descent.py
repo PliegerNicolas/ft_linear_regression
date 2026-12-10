@@ -3,9 +3,10 @@ from collections.abc import Iterable
 from linreg.common.dataset import DataSet
 from linreg.common.model import LinearRegressionModel
 from linreg.common.linear_function import LinearFunction
+from linreg.statistics.error import error as calc_error
 from linreg.statistics.fmean import fmean as calc_fmean
+from linreg.statistics.mean_error import mean_error as calc_mean_error
 from linreg.statistics.pstdev import pstdev as calc_pstdev
-from linreg.statistics.residual import residual as calc_residual
 from linreg.statistics.zscore import zscore as calc_zscore
 
 
@@ -32,42 +33,28 @@ def denormalize(
 
 # # ------------------------------ GRADIENTS ------------------------------ # #
 
-def calc_mean_residual(
+def calc_mean_weighted_error(
     observations: Iterable[float],
     predictions: Iterable[float],
-) -> tuple[float, list[float]]:
-    """
-    Calculates the average gap between observations and predictions.
-    - Sign: whether predictions sit on average above or below the real values.
-    - Magnitude: how far the whole line is shifted from the real values.
-    It scores the whole line at once, so it can only correct the intercept.
-    """
-    residuals = []
-    for observation, prediction in zip(observations, predictions, strict=True):
-        residual = calc_residual(observation, prediction)
-        residuals.append(residual)
-    mean_residual = calc_fmean(residuals)
-    return mean_residual, residuals
-
-
-def calc_mean_weighted_residual(
-    residuals: Iterable[float],
     weights: Iterable[float],
-) -> tuple[float, list[float]]:
+) -> float:
     """
-    Calculates the average gap between observations and predictions, each gap
-    weighted by its input.
+    Calculates the average error, each error weighted by its input.
     - Sign: whether the line should tilt up or down to fit the real values.
     - Magnitude: how far the line's tilt is from the real values.
     It scores each point by its distance from the intercept, so it can only
     correct the slope.
     """
-    weighted_residuals = []
-    for residual, weight in zip(residuals, weights, strict=True):
-        weighted_residual = residual * weight
-        weighted_residuals.append(weighted_residual)
-    mean_weighted_residual = calc_fmean(weighted_residuals)
-    return mean_weighted_residual, weighted_residuals
+    triples = zip(observations, predictions, weights, strict=True)
+
+    weighted_errors = []
+    for observation, prediction, weight in triples:
+        error = calc_error(observation, prediction)
+        weighted_error = error * weight
+        weighted_errors.append(weighted_error)
+
+    mean_weighted_error = calc_fmean(weighted_errors)
+    return mean_weighted_error
 
 
 # # --------------------------- GRADIENT DESCENT -------------------------- # #
@@ -89,21 +76,22 @@ def gradient_descent(
             normalized_lf(mileage) for mileage in normalized_mileages
         ]
 
-        mean_residual, residuals = calc_mean_residual(
+        mean_error = calc_mean_error(
             prices,
             predictions,
         )
-        mean_weighted_residual, _ = calc_mean_weighted_residual(
-            residuals,
+        mean_weighted_error = calc_mean_weighted_error(
+            prices,
+            predictions,
             normalized_mileages,
         )
 
-        slope_step = learning_rate * mean_weighted_residual
-        intercept_step = learning_rate * mean_residual
+        slope_step = learning_rate * mean_weighted_error
+        intercept_step = learning_rate * mean_error
 
         normalized_lf = LinearFunction(
-            slope=normalized_lf.slope + slope_step,
-            intercept=normalized_lf.intercept + intercept_step,
+            slope=normalized_lf.slope - slope_step,
+            intercept=normalized_lf.intercept - intercept_step,
         )
 
     slope_per_km = normalized_lf.slope / mileage_unit

@@ -39,6 +39,7 @@ def regression_plot(
     axis.set_xlabel("mileage (km)")
     axis.set_ylabel("price (euro)")
     axis.legend()
+    axis.grid()
 
     try:
         figure.savefig(path)

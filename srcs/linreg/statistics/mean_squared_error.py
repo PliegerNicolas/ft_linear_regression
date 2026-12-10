@@ -1,8 +1,8 @@
 import math
 from collections.abc import Sequence
 
+from linreg.statistics.error import error as calc_error
 from linreg.statistics.fmean import fmean as calc_fmean
-from linreg.statistics.residual import residual as calc_residual
 
 
 def mean_squared_error(
@@ -11,11 +11,11 @@ def mean_squared_error(
 ) -> float:
     pairs = zip(values, predictions, strict=True)
 
-    squared_residuals = []
+    squared_errors = []
     for value, prediction in pairs:
-        residual = calc_residual(value, prediction)
-        squared_residual = math.pow(residual, 2)
-        squared_residuals.append(squared_residual)
+        error = calc_error(value, prediction)
+        squared_error = math.pow(error, 2)
+        squared_errors.append(squared_error)
 
-    mean_squared_residuals = calc_fmean(squared_residuals)
-    return mean_squared_residuals
+    mean_squared_error = calc_fmean(squared_errors)
+    return mean_squared_error
