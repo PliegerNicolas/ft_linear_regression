@@ -2,8 +2,8 @@ import math
 from collections.abc import Iterable
 from statistics import StatisticsError
 
-from linreg.statistics.deviation import deviation as calc_deviation
-from linreg.statistics.fmean import fmean as calc_fmean
+from linreg.statistics.deviation import deviation as calcDeviation
+from linreg.statistics.fmean import fmean as calcFmean
 
 
 def pvariance(data: Iterable[float], mean: float | None = None) -> float:
@@ -14,12 +14,12 @@ def pvariance(data: Iterable[float], mean: float | None = None) -> float:
         raise StatisticsError("pvariance requires at least one data point")
 
     if mean is None:
-        mean = calc_fmean(values)
+        mean = calcFmean(values)
 
-    sum_squared_deviations = 0.0
+    sumSquaredDeviations = 0.0
     for value in values:
-        deviation = calc_deviation(value, mean)
-        sum_squared_deviations += math.pow(deviation, 2)
+        deviation = calcDeviation(value, mean)
+        sumSquaredDeviations += math.pow(deviation, 2)
 
-    variance = sum_squared_deviations / count
+    variance = sumSquaredDeviations / count
     return variance

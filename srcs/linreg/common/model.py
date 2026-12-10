@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 from pydantic import BaseModel, ConfigDict
 
-from linreg.common.linear_function import LinearFunction
+from linreg.common.linearFunction import LinearFunction
 
 
 class LinearRegressionModel(BaseModel):
@@ -16,6 +18,7 @@ class LinearRegressionModel(BaseModel):
 
     def save(self, path: str) -> None:
         text = self.model_dump_json(indent=4)
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8") as file:
             file.write(text + "\n")
 

@@ -1,51 +1,60 @@
 # ft_linear_regression
 
+Predicts the price *(in €)* of a car given its mileage *(in km)* using a [linear regression](https://en.wikipedia.org/wiki/Linear_regression) trained through [gradient descent](https://en.wikipedia.org/wiki/Gradient_descent).
+
+All statistics are coded by hand and available in a small [statistics](srcs/linreg/statistics/) package.
+External libraries are used for things such as drawing plots or parsing files.
+
+The training data is found in [this file](./data/sources/km_price.csv).
+
+## Usage
+
+```sh
+make
+source .venv/bin/activate
+
+train     -d data/sources/km_price.csv -m data/generated/model.json -g data/generated/cost.png
+predict   -m data/generated/model.json -k 120000
+plot      -d data/sources/km_price.csv -m data/generated/model.json -g data/generated/plot.png
+precision -d data/sources/km_price.csv -m data/generated/model.json
+
+deactivate
+```
+
+Datasets are provided as [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) files.  
+Models are saved as [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation) files.  
+Plots are saved as [PNG](https://en.wikipedia.org/wiki/Portable_Network_Graphics) files.  
+
 ## Linear Regression
 
-### Definition
-
-A [Linear Regression](https://en.wikipedia.org/wiki/Linear_regression) is a statistical method that fits a linear model *([`f(x) = Ax + B`](#linear-function))* to observed data, assuming the relationship between input and output is roughly linear.
-
-When the data is plotted on a graph, the model appears as a straight line passing as close as possible to all of the points at once.
-
-The points still scatter around that line, because the input alone never explains everything about the output. Its predictions are therefore **estimates** of the **overall tendency**, not exact values.
+A [linear regression](https://en.wikipedia.org/wiki/Linear_regression) is a statistical model fitted to observed data, assuming the data follows a roughly linear tendency.  
+Plotted on a graph, the model is a straight line passing as close as possible to all the data points at once.  
+The points still scatter around that line, because the input alone never fully explains the output. Its predictions are therefore **estimates** of the **overall tendency**, not exact values.
 
 <p align="center">
   <img
     src="assets/model/base.svg"
     alt="A straight line passing as close as possible to a cloud of points"
-    width="240"
+    width="360"
   ><br>
   <sub>The model sums up the overall tendency of the points as a single line</sub>
 </p>
 
 ### Linear Function
 
-[Linear Regression](#linear-regression) builds a **Linear Function**, so we must first understand what one is.
+The model is the [linear function](https://en.wikipedia.org/wiki/Linear_function) `f(x) = Ax + B`, where
+- `x` is the **input** *(the mileage)*.
+- `f(x)` is the **output** *(the estimated price)*.
+- `A` is the **slope** *(the price change per km)*.
+- `B` is the **intercept** *(the price at `0` km)*.
 
-It is a first-degree function. Given a numeric input `x`, it returns an output following the formula `f(x) = Ax + B`, where:
-- `x` is the **input**, the value given to the function.
-- `f(x)` is the **output**, the value the function returns for `x`. It is always the same for a given `x`.
-- `A` is the **slope**, how much the output changes when `x` increases by 1.
-- `B` is the **intercept**, the output when `x = 0`. It is where the graph, a straight line, crosses the vertical axis.
+Its Python implementation is in [linearFunction.py](./srcs/linreg/common/linearFunction.py).
 
-Once chosen, the **slope** and **intercept** stay fixed, and only `x` varies:
-```python
-@dataclass(frozen=True, slots=True)
-class LinearFunction:
-    slope: float
-    intercept: float
+Training fits the model to the dataset by adjusting only the **slope** and the **intercept**.
 
-    def __call__(self, x: float) -> float:
-        y = (self.slope * x) + self.intercept
-        return y
-```
+### When It Works
 
-### Target use-cases
-
-A linear regression only predicts well when the points follow a straight line, and the closer they follow it, the more accurate the predictions.
-
-Plotting the data on a graph first shows whether the points follow a straight line.
+A straight line only predicts well when the points follow one. Plotting the data first shows whether they do.
 
 <table>
   <tr>
@@ -76,303 +85,178 @@ Plotting the data on a graph first shows whether the points follow a straight li
   </tr>
 </table>
 
-## Training & Estimation Methods
+A linear regression is a choice, not a given. When the points follow a curve, another model can fit them better.
 
-We must find the [Linear Function](#linear-function) that best fits the data.
+## Training
 
-Each pair of parameters draws a different line, so there are infinitely many candidates.
+### Scoring a Line
+
+Each pair of `A` and `B` draws a different line, so there are endless candidates. We want the one that fits the data best.
 
 <p align="center">
   <img
     src="assets/model/possible_lines.svg"
     alt="Many candidate lines crossing the same observed data"
-    width="240"
+    width="360"
   >
 </p>
 
-The best one is the line that misses the data the least.
-
-How the misses are counted is a choice, which gives two approaches:
-- Squaring them, with the [MSE](#mean-squared-error-mse---the-cost), lets far-off points weigh heavily on the line.
-- Taking their absolute value, with the [MAE](#mean-absolute-error-mae---the-robust-cost), keeps outliers from pulling the line.
-
-Like any statistical model, it must be trained, meaning its parameters are adjusted until the line fits the observed data as closely as possible. Once trained, they stay fixed.
-
-[Several estimation methods](https://en.wikipedia.org/wiki/Linear_regression#Estimation_methods) exist, each with its advantages and drawbacks. The two most common are:
-1. **Gradient Descent** starts from any line and improves it step by step, until its cost, MSE or MAE, stops dropping.
-   - ✅ Scales to large datasets and many input variables.
-   - ❌️ Only approaches the exact result, and needs a well-chosen learning rate.
-2. **Closed-form solution** *(Ordinary Least Squares)* computes the best parameters in one go.
-   - ✅ Exact result, nothing to tune.
-   - ❌️ Slow when the model has many input variables.
-   - ❌️ Only exists for the MSE.
-
-We will use **Gradient Descent**.
-
-## Statistical Foundations
-
-Every dataset holds information that statistics can measure and interpret.
-
-I implemented my own [statistics](./srcs/linreg/statistics/) package, named after Python's standard [`statistics`](https://docs.python.org/3/library/statistics.html) module wherever a match exists.
-
-### Toolbox
-
-Every tool of the package at a glance. Only those worth reading on their own are explained in [Indicators](#indicators).
-
-<table>
-  <tr>
-    <th>Tool</th>
-    <th>What it shows</th>
-    <th>Unit</th>
-    <th>Built on</th>
-  </tr>
-  <tr>
-    <th colspan="4"><i>Around the mean</i></th>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/fmean.py"><code>fmean</code></a></td>
-    <td>The central value.</td>
-    <td>unit</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/deviation.py"><code>deviation</code></a></td>
-    <td>Gap from a value to the mean.</td>
-    <td>unit</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/pvariance.py"><code>pvariance</code></a></td>
-    <td>Spread around the mean.</td>
-    <td>unit²</td>
-    <td><code>deviation</code>, <code>fmean</code></td>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/pstdev.py"><code>pstdev</code></a></td>
-    <td>Typical gap to the mean.</td>
-    <td>unit</td>
-    <td><code>pvariance</code></td>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/mean_absolute_deviation.py"><code>mean_absolute_deviation</code></a></td>
-    <td>Average distance to the mean, where outliers weigh less.</td>
-    <td>unit</td>
-    <td><code>deviation</code>, <code>fmean</code></td>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/zscore.py"><code>zscore</code></a></td>
-    <td>Gap to the mean counted in <code>pstdev</code>, used for <a href="#normalization---a-common-scale">normalization</a>.</td>
-    <td>none</td>
-    <td><code>deviation</code></td>
-  </tr>
-  <tr>
-    <th colspan="4"><i>Around the line</i></th>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/residual.py"><code>residual</code></a></td>
-    <td>Gap from a value to the line.</td>
-    <td>unit</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/mean_error.py"><code>mean_error</code></a></td>
-    <td>Average gap to the line, showing if it guesses too high or too low.</td>
-    <td>unit</td>
-    <td><code>residual</code>, <code>fmean</code></td>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/mean_squared_error.py"><code>mean_squared_error</code></a></td>
-    <td>Spread around the line, lowered by <a href="#steering-the-training">training</a>.</td>
-    <td>unit²</td>
-    <td><code>residual</code>, <code>fmean</code></td>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/root_mean_squared_error.py"><code>root_mean_squared_error</code></a></td>
-    <td>Typical gap to the line.</td>
-    <td>unit</td>
-    <td><code>mean_squared_error</code></td>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/mean_absolute_error.py"><code>mean_absolute_error</code></a></td>
-    <td>Average distance to the line, lowered by <a href="#steering-the-training">training</a> to resist outliers.</td>
-    <td>unit</td>
-    <td><code>residual</code>, <code>fmean</code></td>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/r_squared_mse.py"><code>r_squared_mse</code></a></td>
-    <td>Share of the spread the line explains, from 0 to 1.</td>
-    <td>none</td>
-    <td><code>mean_squared_error</code>, <code>pvariance</code></td>
-  </tr>
-  <tr>
-    <td><a href="srcs/linreg/statistics/r_squared_mae.py"><code>r_squared_mae</code></a></td>
-    <td>Share of the distance the line explains, from 0 to 1, where outliers weigh less.</td>
-    <td>none</td>
-    <td><code>mean_absolute_error</code>, <code>mean_absolute_deviation</code></td>
-  </tr>
-</table>
-
-## Indicators
-
-These **indicator** tools are our focus. They tell us how well our line fits the dataset, each from its own angle.
-
-<p align="center">∘ ∘ ∘ ∘ ∘</p>
-
-### Mean Error *(ME)* - The bias
-
-The average gap between each real value and its prediction.  
-It measures the bias of our line.  
-
-It shows whether the line overshoots or undershoots on average.  
-Its value reads directly, in the unit of the real values. Positive means the line undershoots, negative that it overshoots.  
-We aim for a bias of `0`.  
-
-That alone doesn't make the line a good fit, since misses above and below can cancel out and hide errors.
+An [**error**](srcs/linreg/statistics/error.py) is the difference between the line's estimate and a real price. It is positive when the line guesses too high and negative when it guesses too low.
 
 <p align="center">
   <img
-    src="assets/indicators/mean_error.svg"
-    alt="A line running too low under the points, with dashed residuals from each point to it"
+    src="assets/errors/error.svg"
+    alt="A line through the points, with one error above the line and one below"
     width="360"
   ><br>
-  <sub>The line runs too low, so the misses above outweigh those below</sub>
+  <sub>Positive when the estimate is too high, negative when it is too low</sub>
 </p>
 
-<p align="center">∘ ∘ ∘ ∘ ∘</p>
+Averaging all the errors of a line seems a natural way to score its accuracy.
 
-### Mean Squared Error *(MSE)* - The cost
-
-The average of the squared gaps between each real value and its prediction.  
-It scores how wrong our line is. This score is called the cost, a penalty the line pays for its misses during [training](#steering-the-training).  
-
-Squaring makes every gap positive, so misses can no longer cancel out like with the [bias](#mean-error-me---the-bias), and makes each miss count with the square of its size, so large misses weigh much more.
-
-Losing the sign means losing the side of the miss.  
-Its unit being squared, the value means little on its own.  
-It only serves to compare lines with each other. The lower the cost, the closer the line runs to the real values.  
-We aim for a cost of `0`.
+This plain average, the *mean error*, fails because errors above and below the line cancel out. Any line through the average point *(average mileage, average price)* scores a perfect `0`, even a flat one ignoring the mileage entirely.
 
 <p align="center">
   <img
-    src="assets/indicators/mean_squared_error.svg"
-    alt="A line through the points, with one square per point built on its residual"
+    src="assets/errors/mean_error.svg"
+    alt="A flat line at the average value, with errors above and below it that cancel out"
     width="360"
   ><br>
-  <sub>Each miss becomes a square, and the cost is their average area</sub>
+  <sub>A flat line at the average scores a perfect 0</sub>
 </p>
 
-<p align="center">∘ ∘ ∘ ∘ ∘</p>
-
-### Root Mean Squared Error *(RMSE)* - The typical miss
-
-The square root of the average of the squared gaps between each real value and its prediction.  
-It measures the typical miss of our line.  
-
-Taking the root brings the [cost](#mean-squared-error-mse---the-cost) back to the unit of the real values, while keeping its benefits.
-
-Its value reads directly, as the typical distance between the line and a real value.  
-We aim for a typical miss of `0`.
+The **Mean Absolute Error** *([MAE](srcs/linreg/statistics/meanAbsoluteError.py))* averages the absolute errors.  
+Taking the absolute value removes the sign, and makes every error count in proportion to its size.
 
 <p align="center">
   <img
-    src="assets/indicators/root_mean_squared_error.svg"
-    alt="A shaded band one RMSE above and below the line"
+    src="assets/errors/mean_absolute_error.svg"
+    alt="A line through the points, with the size of each error drawn as a segment"
     width="360"
   ><br>
-  <sub>Most points sit within one typical miss of the line</sub>
+  <sub>Each error counts by its length</sub>
 </p>
 
-<p align="center">∘ ∘ ∘ ∘ ∘</p>
-
-### Mean Absolute Error *(MAE)* - The robust cost
-
-The average of the absolute gaps between each real value and its prediction.  
-It scores how wrong our line is. This score is called the cost, a penalty the line pays for its misses during [training](#steering-the-training).  
-
-Taking absolutes makes every gap positive, so misses can no longer cancel out like with the [bias](#mean-error-me---the-bias), and keeps each miss counting in proportion to its size, so a few outliers can't outweigh all the other points.
-
-Losing the sign means losing the side of the miss.  
-Its unit staying the one of the real values, the value reads directly as the average distance between the line and a real value.  
-The lower the cost, the closer the line runs to the real values.  
-We aim for a robust cost of `0`.
+The **Mean Squared Error** *([MSE](srcs/linreg/statistics/meanSquaredError.py))* averages the squared errors.  
+Squaring removes the sign, and makes large errors weigh much more than small ones.
 
 <p align="center">
   <img
-    src="assets/indicators/mean_absolute_error.svg"
-    alt="Points with one outlier far below, a red line fit on MAE through the bulk of the points and a dashed grey line fit on MSE tilted toward the outlier"
+    src="assets/errors/mean_squared_error.svg"
+    alt="A line through the points, with one square per point built on its error"
     width="360"
   ><br>
-  <sub>The outlier drags the line fit on MSE toward it, while the line fit on MAE stays with the other points</sub>
+  <sub>Each error becomes a square, and the MSE is their average area</sub>
 </p>
 
-<p align="center">∘ ∘ ∘ ∘ ∘</p>
+### Cost Function
 
-### R² *(MSE)* - The share explained
+The **cost function** `J(A, B)` maps each pair of `A` and `B` to the score of its line. Training searches it for the `A` and `B` with the lowest cost, its **minimum**.
 
-The share of the spread of the real values that the line explains.  
-It measures how much better our line does than the mean alone.  
+The **gradient** of the cost is the direction in which the cost rises the fastest. It is zero at the minimum.
 
-It compares the [cost](#mean-squared-error-mse---the-cost) of our line to the cost of a flat line at the mean of the real values, which is their [`pvariance`](srcs/linreg/statistics/pvariance.py). That flat line is the simplest guess any useful line has to beat. It judges a line trained on this cost.
+**MSE** and **MAE** are two viable cost functions. One is chosen based on two criteria:
+- **Outliers**:
+  - **MSE** squares a large error, so a few outliers can pull the line toward them.
+  - **MAE** counts them in proportion to their size, so they sway it less.
+- **Training**:
+  - **MSE**'s gradient covers direction *(the errors' sign)* and distance *(the errors' size)*. The distance sizes each correction, so the corrections shrink as the line gets close and training settles.
+  - **MAE**'s gradient covers only direction *(the errors' sign)*. The corrections don't shrink as the errors get smaller, so the line might keep bouncing around its best position.
 
-Its value reads directly, without unit, as a share. `1` means a perfect fit, `0` no better than the mean, and below `0` worse than it.  
-We aim for an R² of `1`.
+Our [dataset](./data/sources/km_price.csv) has no extreme outliers, as can be validated after training by checking that the RMSE and MAE stay close *(see [Evaluation](#evaluation))*.  
+We therefore chose to train with the **MSE**.
 
-<p align="center">
-  <img
-    src="assets/indicators/r_squared_mse.svg"
-    alt="A wide green band one pstdev around the mean line, overlaid with a narrow red band one RMSE around the line"
-    width="360"
-  ><br>
-  <sub>The narrower the line's band compared to the mean's, the closer R² gets to 1</sub>
-</p>
+### Gradient Descent
 
-<p align="center">∘ ∘ ∘ ∘ ∘</p>
+Gradient descent starts from a flat line at `0`, with `A = 0` and `B = 0` *(`f(x) = 0x + 0`)*, and improves it step by step.
 
-### R² *(MAE)* - The share explained, robustly
+Here is a Python pseudo-code version of the gradient descent algorithm as presented in the subject, where `θ0` is the **intercept** *(`B`)* and `θ1` is the **slope** *(`A`)*:
+```py
+# estimatePrice(mileage) = θ0 + (θ1 ∗ mileage)
+def estimatePrice(x):
+    return (A * x) + B
 
-The share of the distance between the real values and their mean that the line explains.  
-It measures how much better our line does than the mean alone, resisting outliers.  
+#                        1    m-1
+# tmpθ0 = learningRate ∗ ─ ∗  Σ  (estimatePrice(mileage[i]) − price[i])
+#                        m    i=0
+def interceptCorrection():
+    m = len(mileage)
+    errorSum = 0.0
+    for i in range(m):
+        error = estimatePrice(mileage[i]) - price[i]
+        errorSum = errorSum + error
+    return learningRate * (1 / m) * errorSum
 
-It compares the [robust cost](#mean-absolute-error-mae---the-robust-cost) of our line to the robust cost of a flat line at the mean of the real values, which is their [`mean_absolute_deviation`](srcs/linreg/statistics/mean_absolute_deviation.py) *(MAD)*. That flat line is the simplest guess any useful line has to beat. It judges a line trained on this robust cost.
+#                        1    m-1
+# tmpθ1 = learningRate ∗ ─ ∗  Σ  ((estimatePrice(mileage[i]) − price[i]) ∗ mileage[i])
+#                        m    i=0
+def slopeCorrection():
+    m = len(mileage)
+    mileageErrorSum = 0.0
+    for i in range(m):
+        error = estimatePrice(mileage[i]) - price[i]
+        mileageErrorSum = mileageErrorSum + (error * mileage[i])
+    return learningRate * (1 / m) * mileageErrorSum
 
-Its value reads directly, without unit, as a share. `1` means a perfect fit, `0` no better than the mean, and below `0` worse than it.  
-We aim for an R² of `1`.
+# θ0 = θ0 − tmpθ0
+# θ1 = θ1 − tmpθ1
+for step in range(nbrOfSteps):
+    tmpB = interceptCorrection()
+    tmpA = slopeCorrection()
+    B = B - tmpB
+    A = A - tmpA
+```
 
-<p align="center">
-  <img
-    src="assets/indicators/r_squared_mae.svg"
-    alt="A wide green band one MAD around the mean line, overlaid with a narrow red band one MAE around the line"
-    width="360"
-  ><br>
-  <sub>The narrower the line's band compared to the mean's, the closer R² gets to 1</sub>
-</p>
+Both corrections must be computed from the same `A` and `B`, before either is updated:
+- `interceptCorrection` averages the errors. It tells whether the whole line sits too high or too low, so subtracting it lowers or raises the **intercept**.
+- `slopeCorrection` averages the errors weighted by their mileage. It tells whether the line should tilt, so subtracting it turns the **slope**. The further a car is from `0` km, the more its error counts.
 
-## Steering the Training
+Together, these two corrections point along the **gradient**. Each step moves the line against it, down the cost, which gives the method its name.  
+The **learning rate** sets the size of each step. Too large, the line overshoots and the training diverges. Too small, it needs many more steps.  
+Adjusting the learning rate dynamically, and rejecting any step that raises the cost, ensures the training never diverges. Our training does so: a step that lowers the cost is kept and grows the rate by 5%, any other step is dropped and halves it.
 
-Whatever the [estimation method](#training--estimation-methods), training aims for the lowest cost, the [MSE](#mean-squared-error-mse---the-cost) or the [MAE](#mean-absolute-error-mae---the-robust-cost) depending on how outliers should weigh. How well it gets there depends on the data it is given, and on how its result is checked.
+After the chosen number of steps, or once a step changes almost nothing *(a **convergence criterion**)*, `A` and `B` are saved.
 
-This can imply steps such as:
-- [Cleaning](#cleaning---trustworthy-data), before training.
-- [Normalization](#normalization---a-common-scale), before training.
-- [Evaluation](#evaluation---did-it-work), after training.
+### Normalizing the Mileage
 
-### Cleaning - Trustworthy data
----
+The slope *(`A`)* multiplies the input like a lever, while the intercept *(`B`)* is only added. With large inputs, the slope's correction is amplified the same way, so no single learning rate suits both. Inputs far from `0` cause a second problem. Tilting the line also lifts it, so the intercept keeps undoing what the slope does.
 
-The line can only be as good as the points it learns from.  
-Missing, invalid or duplicated rows are removed, and outliers are checked, since a single far-off point can pull the whole line toward it.
+Both problems disappear once the inputs are **normalized** before training, in two operations:
+- Subtracting the average centers the inputs on `0`. A slope change now pivots the line in the middle of the data, leaving the line's overall height to the intercept alone.
+- Dividing by the [standard deviation](srcs/linreg/statistics/pstdev.py), the typical gap between a value and the average, counts the inputs in standard deviations instead of kilometers, shrinking the lever.
 
-### Normalization - A common scale
----
+The result is called the [z-score](srcs/linreg/statistics/zscore.py). It is the `mileage[i]` used by the corrections.
 
-Large values make the computations fragile, whatever the method.  
-Rescaling the inputs and outputs between `0` and `1` before training keeps them stable.
+The output *(`f(x)`)* doesn't need normalizing, since rescaling it changes every correction alike.
 
-The trained parameters are then converted back to the original units, so predictions still read in them.
+Once trained, the slope and the intercept are converted back to the original unit:
+- `slope = normalized slope / standard deviation of the input`
+- `intercept = normalized intercept - (slope × average input)`
 
-### Evaluation - Did it work?
----
+## Evaluation
 
-Once trained, the [indicators](#indicators) judge the line, whatever method produced it.
+Training finds the line with the lowest cost, which isn't necessarily a good one. A few indicators tell whether it can be trusted:
+- [**RMSE**](srcs/linreg/statistics/rootMeanSquaredError.py), the typical error in the output's unit, to judge whether it is acceptable for its use.
+- **Baseline RMSE**, the RMSE of a flat line always estimating the average real output, as the score any useful line must beat. It equals the outputs' [standard deviation](srcs/linreg/statistics/pstdev.py).
+- **R²**, `1 - line's error / baseline's error`, the share of the baseline's error the line removes. It has no unit, so it compares lines across datasets. It is measured with the [MSE](srcs/linreg/statistics/rSquaredMse.py), the usual form, or with the [MAE](srcs/linreg/statistics/rSquaredMae.py), a non-standard variant of our own, less sensitive to outliers.
+- **RMSE against [MAE](srcs/linreg/statistics/meanAbsoluteError.py)**. The RMSE is always at least the MAE, and the gap between them widens when a few outliers pull the line.
 
-We aim for a bias close to `0`, a typical miss small next to the real values, and an R² close to `1`, using the R² that matches the cost the line was trained on.
+## Statistics Package
+
+The tools behind training and evaluation, named after Python's [`statistics`](https://docs.python.org/3/library/statistics.html) module wherever a match exists.
+Units are given relative to the data's own unit *(km or €)*.
+
+| Tool | What it shows | Unit |
+|---|---|---|
+| [`fmean`](srcs/linreg/statistics/fmean.py) | The average value. | data |
+| [`deviation`](srcs/linreg/statistics/deviation.py) | Gap from a value to the average. | data |
+| [`pvariance`](srcs/linreg/statistics/pvariance.py) | Spread around the average, the baseline MSE. | data² |
+| [`pstdev`](srcs/linreg/statistics/pstdev.py) | Typical gap to the average, the baseline RMSE. | data |
+| [`meanAbsoluteDeviation`](srcs/linreg/statistics/meanAbsoluteDeviation.py) | Average distance to the average, the baseline MAE. | data |
+| [`zscore`](srcs/linreg/statistics/zscore.py) | Gap to the average, counted in `pstdev`. | none |
+| [`error`](srcs/linreg/statistics/error.py) | The estimate minus the real value. | data |
+| [`meanSquaredError`](srcs/linreg/statistics/meanSquaredError.py) | The MSE, the cost lowered by training. | data² |
+| [`rootMeanSquaredError`](srcs/linreg/statistics/rootMeanSquaredError.py) | The RMSE, the typical error. | data |
+| [`meanAbsoluteError`](srcs/linreg/statistics/meanAbsoluteError.py) | The MAE, the robust error. | data |
+| [`rSquaredMse`](srcs/linreg/statistics/rSquaredMse.py) | Share of the baseline's MSE the line removes. | none |
+| [`rSquaredMae`](srcs/linreg/statistics/rSquaredMae.py) | Share of the baseline's MAE the line removes. | none |
